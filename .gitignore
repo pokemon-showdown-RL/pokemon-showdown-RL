@@ -1,0 +1,7 @@
+# Pokémon Showdown lives OUTSIDE this repo (see scripts/setup-showdown.sh)
+/showdown/
+# Python
+__pycache__/
+*.pyc
+.venv/
+checkpoints/
