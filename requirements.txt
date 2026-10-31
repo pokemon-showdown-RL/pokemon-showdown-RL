@@ -1,0 +1,12 @@
+# Pokémon Showdown RL — Python dependencies
+
+# Recreate the environment:
+#   python3 -m venv .venv
+#   source .venv/bin/activate
+#   pip install -r requirements.txt
+
+# --- Observation layer + Showdown client 
+poke-env==0.15.*
+numpy>=1.24
+
+
