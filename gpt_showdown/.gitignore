@@ -1,0 +1,6 @@
+.venv/
+server/
+__pycache__/
+.env
+.env.*
+results/
