@@ -9,7 +9,10 @@ from typing import Any
 
 import numpy as np
 
-from utils import get_id, two_hot_encode_inplace
+# ORIGINAL (kept for reference):
+# from utils import get_id, two_hot_encode_inplace
+# CHANGE: Use the sibling module when importing pokerl.observation as a package.
+from .utils import get_id, two_hot_encode_inplace
 
 _WEATHER = "global.weather"
 _FIELD = "global.field"
@@ -24,6 +27,21 @@ _MAX_LAYERS = 3.0  # Spikes stack up to 3 layers
 def _block_len(vocab_lists: dict[str, list[str]], path: str) -> int:
     """One slot per vocab entry, plus slot 0 for padding/unknown."""
     return len(vocab_lists.get(path, [])) + 1
+
+
+# ADDED: The assembler already imports this function, but it was missing.
+# It reports the existing encoder's block size without changing encoded values.
+# There is no original function to comment out.
+def global_scalar_dim(vocab_lists: dict[str, list[str]]) -> int:
+    """Width of the existing global block written by encode_global_inplace."""
+    return (
+        3
+        + _block_len(vocab_lists, _WEATHER)
+        + _WEATHER_DURATION_BINS
+        + _block_len(vocab_lists, _FIELD)
+        + 2 * _block_len(vocab_lists, _SIDE)
+    )
+# END ADDED: global_scalar_dim.
 
 
 def _one_hot(

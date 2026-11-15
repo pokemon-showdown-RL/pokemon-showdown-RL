@@ -24,11 +24,23 @@ from typing import Any
 
 import numpy as np
 
-from abilities import ABILITY_SLOTS_PER_MON, encode_ability_inplace
-from field import encode_global_inplace, global_scalar_dim
-from moves import MOVES_PER_MON, encode_moves_inplace, get_move_metadata
-from pokemon import encode_pokemon_body_inplace, get_pokemon_metadata
-from transitions import (
+# ORIGINAL (kept for reference):
+# from abilities import ABILITY_SLOTS_PER_MON, encode_ability_inplace
+# from field import encode_global_inplace, global_scalar_dim
+# from moves import MOVES_PER_MON, encode_moves_inplace, get_move_metadata
+# from pokemon import encode_pokemon_body_inplace, get_pokemon_metadata
+# from transitions import (
+#     SIDE_SCALAR_DIM,
+#     encode_transitions_inplace,
+#     transition_id_dim,
+#     transition_scalar_dim,
+# )
+# CHANGE: Use sibling modules so factory.py can import the assembler as a package.
+from .abilities import ABILITY_SLOTS_PER_MON, encode_ability_inplace
+from .field import encode_global_inplace, global_scalar_dim
+from .moves import MOVES_PER_MON, encode_moves_inplace, get_move_metadata
+from .pokemon import encode_pokemon_body_inplace, get_pokemon_metadata
+from .transitions import (
     SIDE_SCALAR_DIM,
     encode_transitions_inplace,
     transition_id_dim,

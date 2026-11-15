@@ -13,7 +13,10 @@ from typing import Any, Final
 
 import numpy as np
 
-from utils import get_id
+# ORIGINAL (kept for reference):
+# from utils import get_id
+# CHANGE: Use the sibling module when importing pokerl.observation as a package.
+from .utils import get_id
 
 MOVES_PER_MON: Final[int] = 4
 PRIORITY_OFFSET: Final[int] = 6  # shifts priority [-6, +6] to [0, 12]

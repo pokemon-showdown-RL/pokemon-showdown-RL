@@ -14,7 +14,10 @@ from typing import Any, Final
 
 import numpy as np
 
-from utils import get_id
+# ORIGINAL (kept for reference):
+# from utils import get_id
+# CHANGE: Use the sibling module when importing pokerl.observation as a package.
+from .utils import get_id
 
 logger = logging.getLogger(__name__)
 

@@ -14,7 +14,10 @@ from typing import Any, Final
 
 import numpy as np
 
-from utils import get_id
+# ORIGINAL (kept for reference):
+# from utils import get_id
+# CHANGE: Use the sibling module when importing pokerl.observation as a package.
+from .utils import get_id
 
 TEAM_SIZE: Final[int] = 6
 TOTAL_SLOTS: Final[int] = 12
@@ -111,9 +114,12 @@ def get_pokemon_metadata(vocab_lists: dict[str, list[str]]) -> dict[str, Any]:
     return {
         "scalar_dim": scalar_dim,
         "feature_map": dict(feature_map),
+        # ORIGINAL (kept for reference, including its original note):
         # NOTE: this is mechanics_raw + 1 (the "ability unknown" flag);
         # the fainted flag is at flags_raw[0] + 1.
-        "faint_internal_idx": feature_map["mechanics_raw"][0] + 1,
+        # "faint_internal_idx": feature_map["mechanics_raw"][0] + 1,
+        # CHANGE: Point rewards to the fainted flag, not the ability-unknown flag.
+        "faint_internal_idx": feature_map["flags_raw"][0] + 1,
     }
 
 
