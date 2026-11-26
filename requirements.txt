@@ -9,4 +9,8 @@
 poke-env==0.15.*
 numpy>=1.24
 
+# --- Model, training + distributed rollouts
+torch==2.7.1
+ray==2.48.0
+
 
