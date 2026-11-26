@@ -40,7 +40,7 @@ def get_pokemon_metadata(vocab_lists: Dict[str, List[str]]) -> Dict[str, Any]:
     curr += 1
     p_map["flags_raw"] = (curr, curr + 12) # Active, Fainted, Tera, Status Counter
     curr += 12
-    faint_internal_idx = curr + 1
+    faint_internal_idx = p_map["flags_raw"][0] + 1  # fainted flag (index 1 of flags block)
     p_map["mechanics_raw"] = (curr, curr + 5) # Fog of War block
     curr += 5
     p_map["types_raw"] = (curr, curr + (v_type * 2))
