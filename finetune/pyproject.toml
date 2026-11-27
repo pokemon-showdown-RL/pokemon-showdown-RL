@@ -1,0 +1,11 @@
+[project]
+name = "qwen-pokemon-experiment"
+version = "0.2.0"
+description = "Refactored Qwen3-0.6B Pokémon Showdown imitation-learning experiment"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["qwen_pokemon*"]
+
+[tool.ruff]
+line-length = 110
