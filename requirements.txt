@@ -13,4 +13,15 @@ numpy>=1.24
 torch==2.7.1
 ray==2.48.0
 
+# --- Finetune (Qwen3-0.6B imitation, see finetune/README.md)
+# finetune/ pins poke-env==0.16.1, but everything it uses also exists in 0.15,
+# and rl/ is patched against 0.15, so the shared pin above stays at 0.15.*.
+# Cloud runs via `compute run finetune/train.py` build their own image and are unaffected.
+# The `compute` SDK used by finetune/train.py comes from the Compute CLI installer, not pip.
+transformers==4.51.3
+peft==0.15.2
+accelerate==1.6.0
+huggingface_hub==0.30.2
+matplotlib>=3.9,<4
+
 
