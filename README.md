@@ -1,5 +1,10 @@
 # Pokemon Showdown RL Agent
 
+The `api/` prototype runs selectable OpenAI models against a heuristic
+Pokémon bot, with batch execution, concurrency, usage accounting, and replays.
+Its setup instructions use paths relative to this checkout.
+[GPT Showdown setup and usage](api/README.md).
+
 ## Server Setup
 
 Training runs against a local [Pokémon Showdown](https://github.com/smogon/pokemon-showdown)
