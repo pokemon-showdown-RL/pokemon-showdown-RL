@@ -1,7 +1,7 @@
 GPT Showdown lets an OpenAI model play against poke-env's `SimpleHeuristicsPlayer`
 on a local Pokémon Showdown server. It uses `gen9randombattle`, defaults to
 `gpt-6-luna`, and supports single battles, sequential batches, and concurrent
-batches. The project directory is `gpt_showdown`.
+batches. The project directory is `api`.
 
 The installed environment was tested on Fedora 44 with Python 3.14.8 and Node
 26.11.0. Use Python 3.14 and Node >=22.18.0. Python dependencies are pinned in
@@ -10,7 +10,7 @@ The installed environment was tested on Fedora 44 with Python 3.14.8 and Node
 Start at the root of your `pokemon-showdown-RL` checkout. For a fresh setup, run
 
 ```bash
-cd gpt_showdown
+cd api
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ./setup_server.sh
@@ -24,7 +24,7 @@ moving a checkout to another machine.
 From the repository root in terminal 1, start Showdown and leave it running.
 
 ```bash
-cd gpt_showdown
+cd api
 ./start_server.sh
 ```
 
@@ -37,7 +37,7 @@ Use Ctrl-C to stop it. To select another port, use
 From the repository root in terminal 2, set the API key for that terminal session.
 
 ```bash
-cd gpt_showdown
+cd api
 read -r -s -p 'OpenAI API key: ' OPENAI_API_KEY
 ```
 

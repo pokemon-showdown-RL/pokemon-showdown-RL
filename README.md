@@ -1,9 +1,9 @@
 # Pokemon Showdown RL Agent
 
-The `gpt_showdown/` prototype runs selectable OpenAI models against a heuristic
+The `api/` prototype runs selectable OpenAI models against a heuristic
 Pokémon bot, with batch execution, concurrency, usage accounting, and replays.
 Its setup instructions use paths relative to this checkout.
-[GPT Showdown setup and usage](gpt_showdown/README.md).
+[GPT Showdown setup and usage](api/README.md).
 
 ## Server Setup
 

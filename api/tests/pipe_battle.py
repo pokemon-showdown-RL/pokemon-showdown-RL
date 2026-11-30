@@ -1,6 +1,6 @@
 """No-network integration test against the REAL simulator; not a server test.
 
-Run from gpt_showdown: .venv/bin/python tests/pipe_battle.py [--adapter]
+Run from api: .venv/bin/python tests/pipe_battle.py [--adapter]
 """
 
 import argparse

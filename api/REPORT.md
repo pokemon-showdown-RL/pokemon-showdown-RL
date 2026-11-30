@@ -1,4 +1,4 @@
-GPT Showdown lives in `gpt_showdown/` within this repository. The copied
+GPT Showdown lives in `api/` within this repository. The copied
 environment, setup scripts, documentation paths, and test instructions were
 repaired for this checkout on 2026-11-02.
 The source and pinned dependency definitions belong in the repository. The
