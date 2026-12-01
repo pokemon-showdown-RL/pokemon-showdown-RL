@@ -5,3 +5,17 @@ __pycache__/
 *.pyc
 .venv/
 checkpoints/
+
+# Fine-tuning results and adapter weights
+finetune/outputs/
+
+# Local RL agent checkpoints
+models/
+
+# Local secrets (API keys)
+.env
+.env.*
+!.env.example
+
+# Arena match results
+arena/results/
