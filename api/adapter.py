@@ -66,11 +66,21 @@ def name(value):
     return value.name.lower() if hasattr(value, "name") else value
 
 
+def _safe(move, attr):
+    # Pseudo-moves such as "recharge" (after Hyper Beam) have no dex entry; missing
+    # fields must not crash the turn and stall the battle.
+    try:
+        return getattr(move, attr)
+    except (KeyError, AttributeError, TypeError):
+        return None
+
+
 def move_view(move, own=True):
-    data = dict(id=move.id, type=name(move.type), category=name(move.category),
-                power=move.base_power, accuracy=move.accuracy, priority=move.priority)
+    data = dict(id=move.id, type=name(_safe(move, "type")), category=name(_safe(move, "category")),
+                power=_safe(move, "base_power"), accuracy=_safe(move, "accuracy"),
+                priority=_safe(move, "priority"))
     if own:
-        data.update(pp=move.current_pp, max_pp=move.max_pp)
+        data.update(pp=_safe(move, "current_pp"), max_pp=_safe(move, "max_pp"))
     return data
 
 
